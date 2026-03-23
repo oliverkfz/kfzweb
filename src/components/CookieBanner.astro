@@ -1,0 +1,125 @@
+---
+---
+
+<div 
+  id="cookie-banner" 
+  class="fixed bottom-0 left-0 right-0 bg-brand-dark text-white shadow-2xl z-50 transform translate-y-full transition-transform duration-300"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Cookie-Einwilligung"
+  style="display: none;"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      
+      <div class="flex-1">
+        <h3 class="font-semibold text-lg mb-2">Datenschutzeinstellungen</h3>
+        <p class="text-gray-300 text-sm leading-relaxed">
+          Wir verwenden Cookies, um Ihnen die bestmögliche Nutzung unserer Website zu ermöglichen. 
+          Sie können selbst entscheiden, welche Kategorien Sie zulassen möchten. 
+          Weitere Informationen finden Sie in unserer <a href="/datenschutz.html" class="text-brand-primary hover:underline">Datenschutzerklärung</a>.
+        </p>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row gap-3 lg:ml-8">
+        <button 
+          id="cookie-essential"
+          type="button"
+          class="px-4 py-2 border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white rounded transition-colors text-sm font-medium"
+        >
+          Nur Essentielle
+        </button>
+        <button 
+          id="cookie-reject"
+          type="button"
+          class="px-4 py-2 border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white rounded transition-colors text-sm font-medium"
+        >
+          Ablehnen
+        </button>
+        <button 
+          id="cookie-accept"
+          type="button"
+          class="px-6 py-2 bg-brand-primary hover:bg-red-700 text-white rounded transition-colors text-sm font-medium"
+        >
+          Alle akzeptieren
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const COOKIE_CONSENT_KEY = 'garwardt_cookie_consent';
+    const banner = document.getElementById('cookie-banner');
+    const btnAccept = document.getElementById('cookie-accept');
+    const btnReject = document.getElementById('cookie-reject');
+    const btnEssential = document.getElementById('cookie-essential');
+    
+    // Check if user already made a choice
+    function hasConsent() {
+      try {
+        return localStorage.getItem(COOKIE_CONSENT_KEY) !== null;
+      } catch (e) {
+        return false;
+      }
+    }
+    
+    // Save consent choice
+    function saveConsent(choice: 'all' | 'essential' | 'rejected') {
+      try {
+        localStorage.setItem(COOKIE_CONSENT_KEY, choice);
+      } catch (e) {
+        // Fallback: use a cookie (ironically) if localStorage fails
+        document.cookie = `${COOKIE_CONSENT_KEY}=${choice};path=/;max-age=31536000;SameSite=Strict`;
+      }
+      hideBanner();
+      
+      // Dispatch event for other scripts to listen to
+      window.dispatchEvent(new CustomEvent('cookieConsent', { detail: { choice } }));
+    }
+    
+    // Show banner
+    function showBanner() {
+      if (banner) {
+        banner.style.display = 'block';
+        // Small delay to allow display:block to apply before transform
+        setTimeout(() => {
+          banner.classList.remove('translate-y-full');
+        }, 50);
+      }
+    }
+    
+    // Hide banner
+    function hideBanner() {
+      if (banner) {
+        banner.classList.add('translate-y-full');
+        setTimeout(() => {
+          banner.style.display = 'none';
+        }, 300);
+      }
+    }
+    
+    // Event listeners
+    btnAccept?.addEventListener('click', () => saveConsent('all'));
+    btnReject?.addEventListener('click', () => saveConsent('rejected'));
+    btnEssential?.addEventListener('click', () => saveConsent('essential'));
+    
+    // Show banner on load if no consent yet
+    if (!hasConsent()) {
+      // Small delay to not block page render
+      setTimeout(showBanner, 1000);
+    }
+    
+    // Expose for manual triggering
+    (window as any).showCookieBanner = showBanner;
+    (window as any).resetCookieConsent = function() {
+      try {
+        localStorage.removeItem(COOKIE_CONSENT_KEY);
+      } catch (e) {
+        document.cookie = `${COOKIE_CONSENT_KEY}=;path=/;max-age=0`;
+      }
+      showBanner();
+    };
+  })();
+</script>
