@@ -61,7 +61,10 @@ const trustItems = [
         <img 
           src="/hero.jpg" 
           alt="" 
+          width="1514"
+          height="688"
           class="w-full h-full object-cover opacity-40"
+          fetchpriority="high"
           onerror="this.style.display='none'"
         >
         <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-transparent"></div>
@@ -152,6 +155,8 @@ const trustItems = [
                 <img 
                   src={service.image} 
                   alt={service.title}
+                  width="1408"
+                  height="768"
                   class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   loading="lazy"
                 />
@@ -245,6 +250,8 @@ const trustItems = [
               <img 
                 src="/warumwir.jpg" 
                 alt="Garwardt Kfz-Meisterbetrieb Werkstatt"
+                width="1514"
+                height="688"
                 class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity"
                 loading="lazy"
                 onerror="this.style.display='none'"

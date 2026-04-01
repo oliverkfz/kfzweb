@@ -166,7 +166,7 @@ Jede Seite folgt diesem Muster:
 
 - Endpunkt: `https://api.web3forms.com/submit`
 - Honeypot-Spam-Schutz (Feld: `website`)
-- Redirect nach `/danke.html`
+- Redirect nach `https://www.auto-g.de/danke.html`
 - **Wichtig**: Access Key muss ersetzt werden in `src/pages/kontakt.astro`:
   ```html
   <input type="hidden" name="access_key" value="DEIN_KEY_HIER" />
@@ -175,7 +175,7 @@ Jede Seite folgt diesem Muster:
 ### 3. WhatsApp-Button
 
 - Fixed Position (bottom-right)
-- Link: `https://wa.me/4985619180617`
+- Link: `https://wa.me/491631632431`
 - `target="_blank"` mit `rel="noopener noreferrer"`
 
 ### 4. Mobile Navigation
@@ -198,6 +198,11 @@ Jede Seite folgt diesem Muster:
 | `leistung3.jpg` | Reifenservice |
 | `leistung4.jpg` | Autoglas |
 | `leistung5.jpg` | 3D-Achsvermessung |
+| `robots.txt` | SEO-Richtlinien für Crawler |
+| `sitemap.xml` | XML-Sitemap für Google |
+| `og-image.jpg` | Open-Graph-Bild für Social Sharing (1200×630) |
+| `apple-touch-icon.png` | iOS Safari Bookmark-Icon |
+| `site.webmanifest` | PWA-Manifest |
 
 ### Leistungen (Services)
 
@@ -221,7 +226,7 @@ Jede Seite folgt diesem Muster:
 - **E-Mail**: Info@auto-g.de
 - **Inhaber**: Oliver Garwardt
 - **USt-ID**: DE459047244
-- **Öffnungszeiten**: Mo-Fr 08:00-18:00 Uhr, Sa nach Vereinbarung, So geschlossen
+- **Öffnungszeiten**: Mo-Fr 08:00-17:30 Uhr, Sa nach Vereinbarung, So geschlossen
 
 ## Deployment (Netlify)
 
@@ -233,8 +238,9 @@ Jede Seite folgt diesem Muster:
 - `X-Frame-Options: DENY`
 - `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: strict-origin-when-cross-origin`
-- `X-XSS-Protection: 1; mode=block`
 - `Permissions-Policy` (restriktiv)
+- `Content-Security-Policy` (CSP)
+- `Strict-Transport-Security` (HSTS)
 
 ### Caching
 - JS/CSS/Fonts/Bilder: 1 Jahr (`max-age=31536000`)

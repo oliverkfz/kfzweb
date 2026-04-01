@@ -7,6 +7,7 @@ const navItems = [
 
 const phoneNumber = '08561 9180617';
 const phoneLink = 'tel:+4985619180617';
+const currentPath = Astro.url.pathname;
 ---
 
 <header class="fixed top-0 left-0 right-0 z-40 bg-white shadow-lg">
@@ -30,6 +31,7 @@ const phoneLink = 'tel:+4985619180617';
           <a 
             href={item.href}
             class="text-gray-700 hover:text-brand-primary transition-colors font-medium"
+            aria-current={currentPath === item.href || (item.href === '/' && currentPath === '/') ? 'page' : undefined}
           >
             {item.label}
           </a>
@@ -52,7 +54,7 @@ const phoneLink = 'tel:+4985619180617';
       <button 
         id="mobile-menu-btn"
         type="button"
-        class="md:hidden text-gray-700 hover:text-brand-dark p-2"
+        class="md:hidden text-gray-700 hover:text-brand-dark p-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Menü öffnen"
@@ -78,6 +80,7 @@ const phoneLink = 'tel:+4985619180617';
             href={item.href}
             class="text-gray-700 hover:text-brand-primary hover:bg-gray-100 px-3 py-2 rounded transition-colors"
             role="menuitem"
+            aria-current={currentPath === item.href || (item.href === '/' && currentPath === '/') ? 'page' : undefined}
           >
             {item.label}
           </a>

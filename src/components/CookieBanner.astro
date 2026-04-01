@@ -25,21 +25,21 @@
         <button 
           id="cookie-essential"
           type="button"
-          class="px-4 py-2 border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white rounded transition-colors text-sm font-medium"
+          class="px-4 py-2 border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white rounded transition-colors text-sm font-medium min-h-[44px]"
         >
           Nur Essentielle
         </button>
         <button 
           id="cookie-reject"
           type="button"
-          class="px-4 py-2 border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white rounded transition-colors text-sm font-medium"
+          class="px-4 py-2 border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white rounded transition-colors text-sm font-medium min-h-[44px]"
         >
           Ablehnen
         </button>
         <button 
           id="cookie-accept"
           type="button"
-          class="px-6 py-2 bg-brand-primary hover:bg-red-700 text-white rounded transition-colors text-sm font-medium"
+          class="px-6 py-2 bg-brand-primary hover:bg-red-700 text-white rounded transition-colors text-sm font-medium min-h-[44px]"
         >
           Alle akzeptieren
         </button>
@@ -56,7 +56,6 @@
     const btnReject = document.getElementById('cookie-reject');
     const btnEssential = document.getElementById('cookie-essential');
     
-    // Check if user already made a choice
     function hasConsent() {
       try {
         return localStorage.getItem(COOKIE_CONSENT_KEY) !== null;
@@ -65,32 +64,26 @@
       }
     }
     
-    // Save consent choice
-    function saveConsent(choice: 'all' | 'essential' | 'rejected') {
+    function saveConsent(choice) {
       try {
         localStorage.setItem(COOKIE_CONSENT_KEY, choice);
       } catch (e) {
-        // Fallback: use a cookie (ironically) if localStorage fails
         document.cookie = `${COOKIE_CONSENT_KEY}=${choice};path=/;max-age=31536000;SameSite=Strict`;
       }
       hideBanner();
       
-      // Dispatch event for other scripts to listen to
       window.dispatchEvent(new CustomEvent('cookieConsent', { detail: { choice } }));
     }
     
-    // Show banner
     function showBanner() {
       if (banner) {
         banner.style.display = 'block';
-        // Small delay to allow display:block to apply before transform
         setTimeout(() => {
           banner.classList.remove('translate-y-full');
         }, 50);
       }
     }
     
-    // Hide banner
     function hideBanner() {
       if (banner) {
         banner.classList.add('translate-y-full');
@@ -100,20 +93,18 @@
       }
     }
     
-    // Event listeners
     btnAccept?.addEventListener('click', () => saveConsent('all'));
     btnReject?.addEventListener('click', () => saveConsent('rejected'));
     btnEssential?.addEventListener('click', () => saveConsent('essential'));
     
-    // Show banner on load if no consent yet
     if (!hasConsent()) {
-      // Small delay to not block page render
       setTimeout(showBanner, 1000);
     }
     
-    // Expose for manual triggering
-    (window as any).showCookieBanner = showBanner;
-    (window as any).resetCookieConsent = function() {
+    // @ts-ignore
+    window.showCookieBanner = showBanner;
+    // @ts-ignore
+    window.resetCookieConsent = function() {
       try {
         localStorage.removeItem(COOKIE_CONSENT_KEY);
       } catch (e) {

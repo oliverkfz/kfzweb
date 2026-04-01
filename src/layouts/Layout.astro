@@ -8,6 +8,8 @@ const {
   title, 
   description = "Garwardt Kfz-Meisterbetrieb - Höchste Performance & Qualität für Ihr Fahrzeug. Chiptuning, Wartung, Reifenservice, Autoglas & 3D-Achsvermessung in Pfarrkirchen."
 } = Astro.props;
+
+const canonicalUrl = `https://www.auto-g.de${Astro.url.pathname}`;
 ---
 
 <!DOCTYPE html>
@@ -22,11 +24,22 @@ const {
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   
+  <!-- Canonical & SEO -->
+  <link rel="canonical" href={canonicalUrl} />
+  
   <!-- Open Graph -->
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content="https://www.auto-g.de/og-image.jpg" />
   <meta property="og:locale" content="de_DE" />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content="https://www.auto-g.de/og-image.jpg" />
   
   <title>{title}</title>
   
@@ -46,13 +59,59 @@ const {
       font-style: normal;
       font-display: swap;
     }
+    /* Consistent focus-visible rings */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(218, 33, 45, 0.5);
+    }
   </style>
   
-  <!-- Favicon Placeholder -->
+  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23da212d' width='100' height='100'/><text x='50' y='65' font-size='45' text-anchor='middle' fill='white' font-family='Arial'>G</text></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoRepair",
+      "name": "Garwardt Kfz-Meisterbetrieb",
+      "image": "https://www.auto-g.de/logo.jpeg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Max-Lanz-Straße 20",
+        "addressLocality": "Pfarrkirchen",
+        "postalCode": "84347",
+        "addressCountry": "DE"
+      },
+      "telephone": "+4985619180617",
+      "email": "Info@auto-g.de",
+      "url": "https://www.auto-g.de",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "17:30"
+        }
+      ],
+      "priceRange": "€€"
+    }
+  </script>
 </head>
-<body class="font-sans text-brand-dark bg-brand-light antialiased">
-  <slot />
+<body class="font-sans text-brand-dark bg-brand-light antialiased flex flex-col min-h-screen">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-brand-primary focus:text-white focus:px-4 focus:py-2 focus:rounded">
+    Zum Hauptinhalt springen
+  </a>
+  
+  <div id="main-content" class="flex-grow" tabindex="-1">
+    <slot />
+  </div>
   
   <!-- Floating WhatsApp Button -->
   <a 
