@@ -29,7 +29,7 @@ Dies ist eine statische Website für den **Garwardt Kfz-Meisterbetrieb**, einen 
 │   ├── images/            # Bilder (.gitkeep)
 │   ├── hero.jpg           # Hero-Hintergrundbild
 │   ├── logo.jpeg          # Firmenlogo
-│   ├── warumwir.jpg       # Werkstatt-Bild
+│   ├── warumwir.jpg       # Werkstatt-Bild (Trust-Section)
 │   └── leistung[1-5].jpg  # Service-Bilder
 ├── src/
 │   ├── components/        # Wiederverwendbare Astro-Komponenten
@@ -69,14 +69,14 @@ npm run preview
 
 ## Architektur-Details
 
-### Astro-Konfiguration
+### Astro-Konfiguration (`astro.config.mjs`)
 
 - **Output**: `static` - Statische HTML-Generierung
 - **HTML-Kompression**: Aktiviert (`compressHTML: true`)
 - **Build-Format**: `file` (z.B. `index.html` statt `index/index.html`)
 - **Integration**: Tailwind CSS
 
-### Tailwind-Konfiguration
+### Tailwind-Konfiguration (`tailwind.config.mjs`)
 
 **Custom Colors** (`brand`):
 - `primary`: `#da212d` (Rot - Hauptfarbe)
@@ -86,11 +86,12 @@ npm run preview
 **Font Family**:
 - `sans`: `['Inter', 'system-ui', 'sans-serif']`
 
-### TypeScript-Konfiguration
+### TypeScript-Konfiguration (`tsconfig.json`)
 
 - Extends: `astro/tsconfigs/strict`
 - `strict: true` - Strikte Typprüfung
 - `skipLibCheck: true` - Schnellere Builds
+- `forceConsistentCasingInFileNames: true` - Konsistente Groß-/Kleinschreibung
 
 ## Code-Konventionen
 
@@ -146,6 +147,11 @@ Jede Seite folgt diesem Muster:
 </Layout>
 ```
 
+### Links
+
+- Interne Links verwenden die `.html`-Endung (z.B. `/leistungen.html`, `/kontakt.html`)
+- Externe Links verwenden `target="_blank"` mit `rel="noopener noreferrer"`
+
 ## Wichtige Features
 
 ### 1. Cookie-Banner (DSGVO)
@@ -154,13 +160,14 @@ Jede Seite folgt diesem Muster:
 - Optionen: "Alle akzeptieren", "Nur Essentielle", "Ablehnen"
 - Dispatched Event: `cookieConsent` mit Detail `{ choice }`
 - Manuelles Zurücksetzen: `window.resetCookieConsent()`
+- Manuelles Anzeigen: `window.showCookieBanner()`
 
 ### 2. Kontaktformular (Web3Forms)
 
 - Endpunkt: `https://api.web3forms.com/submit`
 - Honeypot-Spam-Schutz (Feld: `website`)
 - Redirect nach `/danke.html`
-- **Wichtig**: Access Key muss ersetzt werden!
+- **Wichtig**: Access Key muss ersetzt werden in `src/pages/kontakt.astro`:
   ```html
   <input type="hidden" name="access_key" value="DEIN_KEY_HIER" />
   ```
@@ -176,6 +183,45 @@ Jede Seite folgt diesem Muster:
 - JavaScript-basiertes Toggle
 - IDs: `mobile-menu-btn`, `mobile-menu`, `menu-icon`, `close-icon`
 - ARIA-Attribute für Accessibility
+
+## Content-Dateien
+
+### Bilder (public/)
+
+| Datei | Verwendung |
+|-------|-----------|
+| `hero.jpg` | Startseite Hero-Bereich |
+| `logo.jpeg` | Navigation & Footer |
+| `warumwir.jpg` | Trust-Section |
+| `leistung1.jpg` | Chiptuning |
+| `leistung2.jpg` | Wartung & Reparatur |
+| `leistung3.jpg` | Reifenservice |
+| `leistung4.jpg` | Autoglas |
+| `leistung5.jpg` | 3D-Achsvermessung |
+
+### Leistungen (Services)
+
+**Startseite** (`index.astro`):
+- Chiptuning
+- Wartung & Reparatur
+- Reifenservice
+- 3D-Achsvermessung
+
+**Leistungsseite** (`leistungen.astro`):
+- Chiptuning
+- Wartung & Reparatur
+- Reifenservice
+- Autoglas
+- 3D-Achsvermessung
+
+### Kontaktdaten
+
+- **Adresse**: Max-Lanz-Straße 20, 84347 Pfarrkirchen
+- **Telefon**: 08561 9180617
+- **E-Mail**: Info@auto-g.de
+- **Inhaber**: Oliver Garwardt
+- **USt-ID**: DE459047244
+- **Öffnungszeiten**: Mo-Fr 08:00-18:00 Uhr, Sa nach Vereinbarung, So geschlossen
 
 ## Deployment (Netlify)
 
@@ -193,38 +239,6 @@ Jede Seite folgt diesem Muster:
 ### Caching
 - JS/CSS/Fonts/Bilder: 1 Jahr (`max-age=31536000`)
 
-## Content-Dateien
-
-### Bilder (public/)
-
-| Datei | Verwendung |
-|-------|-----------|
-| `hero.jpg` | Startseite Hero-Bereich |
-| `logo.jpeg` | Navigation & Footer |
-| `warumwir.jpg` | Trust-Section |
-| `leistung1.jpg` | Chiptuning |
-| `leistung2.jpg` | Wartung & Reparatur |
-| `leistung3.jpg` | Reifenservice |
-| `leistung4.jpg` | 3D-Achsvermessung |
-| `leistung5.jpg` | Autoglas |
-
-### Leistungen (Services)
-
-Array in `leistungen.astro` und `index.astro`:
-- Chiptuning
-- Wartung & Reparatur
-- Reifenservice
-- Autoglas
-- 3D-Achsvermessung
-
-### Kontaktdaten
-
-- **Adresse**: Max-Lanz-Straße 20, 84347 Pfarrkirchen
-- **Telefon**: 08561 9180617
-- **E-Mail**: Info@auto-g.de
-- **Inhaber**: Oliver Garwardt
-- **USt-ID**: DE459047244
-
 ## Testing
 
 Dieses Projekt hat keine automatisierten Tests. Manuelles Testing:
@@ -238,7 +252,7 @@ Dieses Projekt hat keine automatisierten Tests. Manuelles Testing:
 ## Security Considerations
 
 1. **No External Scripts**: Keine externen CDN-Skripte (DSGVO)
-2. **Local Fonts**: Keine Google Fonts (nur System + lokale Fonts)
+2. **Local Fonts**: Keine Google Fonts (nur System + lokale Fonts via `@font-face` in `Layout.astro`)
 3. **Honeypot**: Spam-Schutz im Kontaktformular
 4. **Security Headers**: In `netlify.toml` konfiguriert
 5. **HTTPS**: Netlify enforced HTTPS
@@ -251,6 +265,7 @@ Dieses Projekt hat keine automatisierten Tests. Manuelles Testing:
 4. **DSGVO**: Bei neuen Features Cookie-Banner berücksichtigen
 5. **Performance**: Bilder lazy-loaden, wo möglich
 6. **SEO**: Meta-Descriptions und Open Graph Tags pflegen
+7. **Kontaktdaten**: Änderungen an Adresse/Telefon/E-Mail müssen konsistent in Navbar, Footer, Kontaktseite und Impressum erfolgen
 
 ## Ressourcen
 
